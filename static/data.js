@@ -22,14 +22,14 @@ window.MCQ_EXAMPLES = [
     pos: { q: "What symbol is inside the yellow square on the [sign]?", gt: 2 },
     neg: { q: "What symbol is inside the yellow square on the [bench]?", gt: 4 },
     opts: ["a checkmark", "a person walking", "an airplane landing", "a suitcase", "there is no such symbol"],
-    preds: { gemini: [[2, true], [null, false]], opd: [[2, true], [null, false]], verve: [[2, true], [4, true]] }
+    preds: { gemini: [[2, true], [2, false]], opd: [[2, true], [2, false]], verve: [[2, true], [4, true]] }
   },
   {
     tag: "2-Hop · relation", img: "static/examples/ex4.webp",
     pos: { q: "What type of plant is in the hanging pot [to the right of] the statue?", gt: 2 },
     neg: { q: "What type of plant is in the hanging pot [above] the statue?", gt: 1 },
     opts: ["fuchsia", "there is no such plant", "geranium", "begonia", "petunia"],
-    preds: { gemini: [[2, true], [null, false]], opd: [[2, true], [null, false]], verve: [[2, true], [1, true]] }
+    preds: { gemini: [[2, true], [2, false]], opd: [[2, true], [2, false]], verve: [[2, true], [1, true]] }
   }
 ];
 window.MCQ_MODELS = [
@@ -47,6 +47,11 @@ window.MCQ_TABLE = [
     ["Kimi-K3 (3T)", "frontier", [26.6, 36.0, 33.1, 24.9, 19.5, 18.3, 16.7, 13.5, 9.1]],
     ["GPT-5.6 Sol", "frontier", [13.9, 24.7, 16.5, 11.5, 7.1, 6.4, 7.1, 2.7, 3.0]],
     ["Gemini-3.7-Flash", "frontier", [41.5, 47.0, 48.9, 46.8, 35.8, 32.7, 26.2, 27.0, 21.2]]
+  ]},
+  { group: "MiMo-VL-7B", rows: [
+    ["MiMo-VL-7B", "base", [19.4, 27.2, 21.1, 20.1, 17.3, 9.4, 16.7, 12.2, 4.5]],
+    ["+ VERVE plain", "ours", [41.2, 51.9, 49.6, 43.5, 41.2, 23.3, 27.4, 16.2, 9.1]],
+    ["+ VERVE opsv", "ours", [45.0, 53.0, 53.2, 46.1, 46.0, 29.7, 39.3, 23.0, 12.1]]
   ]},
   { group: "Qwen2.5-VL-7B", rows: [
     ["Qwen2.5-VL-7B", "base", [11.4, 21.6, 8.7, 11.5, 5.8, 6.4, 8.3, 4.1, 4.6]],
@@ -125,6 +130,11 @@ window.PH = [
     ["Vision-OPD", "prior", [90.1, 87.0, 84.3, 88.6, 85.2, 38.3, 18.0, 35.5, 70.2], [68.6, 92.5, 57.1, 58.6, 85.4, 65.3, 71.3]],
     ["VERVE plain", "ours", [90.6, 87.1, 84.0, 88.2, 85.3, 43.5, 21.7, 39.1, 71.5], [82.3, 95.7, 84.8, 65.9, 88.4, 87.7, 84.1]],
     ["VERVE opsv", "ours", [90.1, 88.8, 84.5, 88.1, 85.4, 40.0, 20.6, 39.9, 71.1], [79.7, 95.5, 82.2, 66.8, 89.0, 84.2, 82.9]]
+  ]},
+  { backbone: "MiMo-VL-7B", color: "#b0558a", rows: [
+    ["Base", "base", [75.4, 72.3, 67.5, 82.8, 81.3, 25.2, 12.4, 28.2, 59.5], [65.1, 92.9, 82.7, 58.1, 88.7, 68.7, 76.0]],
+    ["VERVE plain", "ours", [82.7, 76.0, 75.1, 84.6, 82.0, 28.1, 14.2, 30.9, 63.2], [75.8, 93.7, 80.9, 59.8, 88.7, 77.7, 79.4]],
+    ["VERVE opsv", "ours", [84.8, 77.1, 73.1, 84.5, 82.4, 28.9, 15.2, 30.8, 63.7], [73.5, 94.1, 76.6, 58.4, 88.0, 75.8, 77.7]]
   ]}
 ];
 

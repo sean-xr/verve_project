@@ -168,14 +168,14 @@ function buildPlot() {
 
   // legend
   const lg = el("g", { class: "p-legend" }, s);
-  PH.forEach((b, i) => {
+  PH.slice(0, PICK.length).forEach((b, i) => {
     marker(SHAPES[i], PLOT.ml + 16, PLOT.mt + 18 + i * 22, 6, b.color, lg);
     label(lg, PLOT.ml + 30, PLOT.mt + 23 + i * 22, b.backbone, { "font-size": 14 });
   });
   el("path", { d: star(PLOT.ml + 16, PLOT.mt + 18 + 3 * 22, 8), fill: "#888" }, lg);
   label(lg, PLOT.ml + 30, PLOT.mt + 23 + 3 * 22, "VERVE (ours)", { "font-size": 14 });
 
-  PH.forEach((b, i) => {
+  PH.slice(0, PICK.length).forEach((b, i) => {
     const row = n => b.rows.find(r => r[0] === n);
     const base = row("Base"), ours = row(PICK[i].ours);
     const pt = r => [r[2][8], r[3][6]];
